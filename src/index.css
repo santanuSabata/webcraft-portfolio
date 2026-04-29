@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design Tokens ── */
+:root {
+  --c1: #7B4FD4;
+  --c2: #00D4C8;
+  --c3: #A8F060;
+  --c4: #9B59F5;
+  --c5: #22D3A5;
+  --bg:  #04040e;
+  --bg2: #080818;
+  --bg3: #0c0c22;
+  --txt: #eeeeff;
+  --muted: rgba(238,238,255,.5);
+  --g1: linear-gradient(135deg,#7B4FD4,#00D4C8);
+  --g2: linear-gradient(135deg,#A8F060,#00D4C8,#7B4FD4);
+  --g3: linear-gradient(90deg,#A8F060,#00D4C8,#7B4FD4,#9B59F5,#22D3A5);
+  --gp: rgba(123,79,212,.55);
+  --gt: rgba(0,212,200,.55);
+}
+
+/* Light mode overrides */
+.light {
+  --bg:  #f0f0ff;
+  --bg2: #e8e8f8;
+  --bg3: #ddddf0;
+  --txt: #0a0a1a;
+  --muted: rgba(10,10,26,.55);
+}
+
+/* ── Base ── */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--txt);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ── Custom scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--g1); border-radius: 6px; }
+
+/* ── Gradient text util ── */
+.gradient-text {
+  background: linear-gradient(90deg,#A8F060 0%,#22D3A5 14%,#00D4C8 30%,#7B4FD4 52%,#9B59F5 68%,#00D4C8 84%,#A8F060 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradFlow 3.5s linear infinite;
+}
+
+/* ── Particle canvas ── */
+#bgCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ── Custom cursor (desktop) ── */
+@media (pointer: fine) {
+  body, body * { cursor: none !important; }
+  input, textarea, select { cursor: text !important; }
+}
+
+#cur-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  position: fixed;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%,-50%);
+  transition: width .15s, height .15s;
+  mix-blend-mode: difference;
+}
+#cur-ring {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid var(--c2);
+  position: fixed;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%,-50%);
+  transition: left .08s linear, top .08s linear, width .4s, height .4s, border-color .4s, opacity .4s;
+  opacity: .7;
+}
+body.h-hover #cur-dot { width: 12px; height: 12px; }
+body.h-hover #cur-ring { width: 56px; height: 56px; border-color: var(--c4); opacity: 1; }
+
+/* ── Glassmorphism helper ── */
+.glass {
+  background: rgba(4,4,18,.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0,212,200,.18);
+}
+
+/* ── Section grid overlay ── */
+.grid-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(123,79,212,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(123,79,212,.04) 1px, transparent 1px);
+  background-size: 70px 70px;
+}
+
+/* ── Shine button animation ── */
+.btn-shine-effect {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine-effect::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 55%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.28), transparent);
+  transition: left .55s;
+}
+.btn-shine-effect:hover::before { left: 145%; }
+
+/* ── Project image container ── */
+.project-image-container {
+  height: 300px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--c1) transparent;
+}
+.project-image-container::-webkit-scrollbar { width: 4px; }
+.project-image-container::-webkit-scrollbar-thumb {
+  background: var(--g1);
+  border-radius: 10px;
+}
+
+/* ── Lightbox ── */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(2,2,12,.97);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Blob animations ── */
+@keyframes blob1 {
+  0%,100% { transform: translate(0,0) scale(1); }
+  33%      { transform: translate(60px,-80px) scale(1.15); }
+  66%      { transform: translate(-40px,50px) scale(.9); }
+}
+@keyframes blob2 {
+  0%,100% { transform: translate(0,0) scale(1); }
+  33%      { transform: translate(-70px,60px) scale(1.1); }
+  66%      { transform: translate(50px,-40px) scale(.95); }
+}
+@keyframes blob3 {
+  0%,100% { transform: translate(0,0) scale(1); }
+  50%      { transform: translate(40px,70px) scale(1.12); }
+}
+.blob-animate-1 { animation: blob1 18s ease-in-out infinite; }
+.blob-animate-2 { animation: blob2 22s ease-in-out infinite; }
+.blob-animate-3 { animation: blob3 15s ease-in-out infinite; }
+
+/* ── Ring animation ── */
+@keyframes ringPulse {
+  0%,100% { transform: translate(-50%,-50%) scale(1); opacity: .18; }
+  50%      { transform: translate(-50%,-50%) scale(1.08); opacity: .28; }
+}
